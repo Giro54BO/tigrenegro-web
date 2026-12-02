@@ -1,6 +1,6 @@
 (() => {
-  // Placeholder until the client confirms the sales number (Bolivia: 591 + 8 digits); same as js/main.js
-  const WHATSAPP_NUMBER = '59100000000';
+  // Sales WhatsApp number (Bolivia: 591 + 8 digits); same as js/main.js
+  const WHATSAPP_NUMBER = '59178003068';
   const DEFAULT_MESSAGE = 'Hola, me gustaría pedir café TigreNegro.';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
