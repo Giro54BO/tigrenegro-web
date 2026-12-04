@@ -23,9 +23,9 @@
   --ink-muted: #a6927f;
   --accent: #dc9b74;
   --line: rgba(247, 221, 203, .14);
-  --display: "Fraunces", Georgia, serif;
+  --display: "Reckless Wide", "Fraunces", Georgia, serif; /* styleguide: Reckless Wide (self-host once licensed; Fraunces stands in) */
   --body: "Corben", Georgia, serif;
-  --label: "Tenor Sans", "Helvetica Neue", Arial, sans-serif;
+  --label: "Corben", Georgia, serif; /* styleguide: Corben */
   --pad: clamp(1.25rem, 3.4vw, 4rem);
   --header-h: 5rem;
   --ease-out: cubic-bezier(.16, 1, .3, 1);
