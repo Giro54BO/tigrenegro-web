@@ -13,7 +13,7 @@
   --bag-gradient: linear-gradient(135deg, var(--brown) 0%, var(--russet) 45%, var(--taupe) 75%, #9f8874 100%);
   --line: rgba(56, 47, 45, .16);
   --line-dark: rgba(247, 221, 203, .16);
-  --display: "Reckless Wide", "Fraunces", Georgia, serif; /* styleguide: Reckless Wide (self-host once licensed; Fraunces stands in) */
+  --display: "Reckless Wide", "Roboto Serif", Georgia, serif; /* styleguide: Reckless Wide; Roboto Serif at 150% width stands in (Google Fonts) */
   --body: "Corben", Georgia, serif;
   --label: "Corben", Georgia, serif; /* styleguide: Corben */
   --pad: clamp(1.25rem, 3.4vw, 4rem);
