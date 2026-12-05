@@ -39,6 +39,8 @@ img, video { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { color: inherit; font: inherit; }
 h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 600; text-wrap: balance; }
+/* Every section title shares one size */
+h2 { font-size: clamp(1.375rem, 3.5vw, 3.75rem); line-height: 1; letter-spacing: -.025em; }
 em { font-style: italic; font-weight: 400; color: var(--accent); }
 p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--sunrise); outline-offset: 4px; }
@@ -106,7 +108,6 @@ p { text-wrap: pretty; }
 /* The difference: headline over three tall frames */
 .difference { padding: clamp(4rem, 8vw, 7rem) 0 clamp(4rem, 8vw, 7rem); text-align: center; }
 .difference-intro { display: flex; flex-direction: column; align-items: center; }
-.display { font-size: clamp(1.3rem, 3vw, 3.125rem); line-height: 1; letter-spacing: -.025em; }
 .difference-sub { max-width: 30rem; margin: 1.5rem 0 0; color: var(--ink-soft); }
 .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 4vw, 5rem); margin-top: clamp(3rem, 5vw, 4.5rem); padding: 0; list-style: none; }
 .pillar a { display: block; }
@@ -120,7 +121,7 @@ p { text-wrap: pretty; }
 /* Product: statement, then the gallery beside the product image */
 .product { padding: clamp(4rem, 8vw, 7rem) 0 clamp(5rem, 9vw, 8rem); border-top: 1px solid var(--line); }
 .product-head { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
-.statement { max-width: 12em; font-size: clamp(1.375rem, 3.5vw, 3.75rem); line-height: .98; letter-spacing: -.03em; }
+.statement { max-width: 12em; }
 .product-grid { display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 7rem); align-items: center; margin-top: clamp(3rem, 6vw, 5rem); }
 .product-side { display: grid; gap: 1.5rem; }
 .product-lead { margin: 0; font-size: 1.1rem; line-height: 1.55; }
@@ -160,7 +161,6 @@ p { text-wrap: pretty; }
 /* Varieties: intro left, strip of tall cards right that widen when opened */
 .varieties { padding: clamp(4rem, 8vw, 7rem) 0; border-top: 1px solid var(--line); }
 .varieties-grid { display: grid; grid-template-columns: minmax(16rem, 24rem) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; padding-left: max(var(--pad), (100% - 1440px) / 2); }
-.varieties-intro h2 { font-size: clamp(1.1rem, 1.8vw, 1.8rem); line-height: 1.02; letter-spacing: -.02em; }
 .varieties-intro > p:last-child { margin: 1.25rem 0 0; color: var(--ink-soft); }
 .variety-strip { display: flex; gap: .75rem; margin: 0; padding: 0 var(--pad) 1rem 0; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--sand) transparent; }
 .variety { position: relative; flex: 0 0 clamp(9.5rem, 12vw, 12rem); height: clamp(26rem, 62svh, 36rem); overflow: hidden; border-radius: .6rem; color: var(--cream); scroll-snap-align: start; transition: flex-basis .7s var(--ease-out); }
@@ -191,7 +191,7 @@ p { text-wrap: pretty; }
 .site-footer :focus-visible { outline-color: var(--sand); }
 .footer-closing { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .footer-mark { width: 4rem; margin-bottom: 1.5rem; }
-.footer-closing h2 { max-width: 10em; font-size: clamp(1.2rem, 2.5vw, 2.375rem); line-height: 1; letter-spacing: -.025em; }
+.footer-closing h2 { max-width: 10em; }
 .footer-closing .pill { margin-top: 2.25rem; }
 .footer-links { display: flex; justify-content: center; gap: 2.5rem clamp(3rem, 9vw, 8rem); margin-top: clamp(4rem, 7vw, 6rem); text-align: left; }
 .footer-links div { display: flex; flex-direction: column; gap: .8rem; }
@@ -280,7 +280,7 @@ p { text-wrap: pretty; }
 .photo-band .eyebrow { color: var(--sand); }
 .photo-band-copy > p:not(.eyebrow) { max-width: 32rem; margin: 1.75rem 0 0; }
 .purpose-band { padding: clamp(4rem, 8vw, 7rem) 0 0; border-top: 1px solid var(--line); }
-.purpose-band .display { max-width: 9em; font-size: clamp(1.5rem, 4vw, 4.25rem); }
+.purpose-band .display { max-width: 9em; }
 .purpose-bottom { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; width: 100%; margin-top: 3rem; }
 .purpose-bottom p { max-width: 28rem; margin: 0; }
 
@@ -321,7 +321,7 @@ html:not(.js) .process-figure { display: none; }
 
 /* Stats */
 .stats { padding: clamp(4rem, 8vw, 7rem) 0 clamp(2.5rem, 5vw, 4rem); }
-.statement-sm { max-width: 14em; font-size: clamp(1.2rem, 2.5vw, 2.5rem); line-height: 1; letter-spacing: -.025em; }
+.statement-sm { max-width: 14em; }
 .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); margin: clamp(2.5rem, 5vw, 4.5rem) 0 0; border-block: 1px solid var(--line); }
 .stats-grid div { padding: 2rem 1.5rem; border-left: 1px solid var(--line); }
 .stats-grid div:first-child { padding-left: 0; border-left: 0; }
