@@ -23,8 +23,8 @@
   --ink-muted: #a6927f;
   --accent: #dc9b74;
   --line: rgba(247, 221, 203, .14);
-  --display: "Reckless Wide", "Corben", Georgia, serif; /* styleguide: titles in Reckless Wide (licensed font, files to be added to media/fonts with an @font-face); Corben shows until then */
-  --body: "Corben", Georgia, serif;
+  --display: "Reckless Wide", "Platypi", Georgia, serif; /* styleguide: titles in Reckless Wide (licensed, not hosted yet); Platypi 700 stands in. Only Platypi 700 is loaded, so every title weight renders 700 */
+  --body: "Corben", Georgia, serif; /* Corben is loaded at 400 only; body turns off faux bold so it never renders heavier */
   --label: "Corben", Georgia, serif; /* styleguide: Corben */
   --pad: clamp(1.25rem, 3.4vw, 4rem);
   --header-h: 5rem;
@@ -34,7 +34,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
-body { margin: 0; color: var(--ink); background: var(--bg); font: 400 1rem/1.7 var(--body); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+body { margin: 0; font-synthesis: style; color: var(--ink); background: var(--bg); font: 400 1rem/1.7 var(--body); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 img, video { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { color: inherit; font: inherit; }
