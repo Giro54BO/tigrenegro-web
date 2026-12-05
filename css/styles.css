@@ -13,7 +13,7 @@
   --bag-gradient: linear-gradient(135deg, var(--brown) 0%, var(--russet) 45%, var(--taupe) 75%, #9f8874 100%);
   --line: rgba(56, 47, 45, .16);
   --line-dark: rgba(247, 221, 203, .16);
-  --display: "Corben", Georgia, serif; /* styleguide: Corben for titles and body */
+  --display: "Reckless Wide", "Corben", Georgia, serif; /* styleguide: titles in Reckless Wide (licensed font, files to be added to media/fonts with an @font-face); Corben shows until then */
   --body: "Corben", Georgia, serif;
   --label: "Corben", Georgia, serif; /* styleguide: Corben */
   --pad: clamp(1.25rem, 3.4vw, 4rem);
