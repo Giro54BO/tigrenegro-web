@@ -13,9 +13,10 @@
   --bag-gradient: linear-gradient(135deg, var(--brown) 0%, var(--russet) 45%, var(--taupe) 75%, #9f8874 100%);
   --line: rgba(56, 47, 45, .16);
   --line-dark: rgba(247, 221, 203, .16);
-  --display: "Reckless Wide", "Platypi", Georgia, serif; /* styleguide: titles in Reckless Wide (licensed, not hosted yet); Platypi 700 stands in. Only Platypi 700 is loaded, so every title weight renders 700 */
-  --body: "Corben", Georgia, serif; /* Corben is loaded at 400 only; body turns off faux bold so it never renders heavier */
-  --label: "Corben", Georgia, serif; /* styleguide: Corben */
+  --display: "Libre Baskerville", Georgia, serif;
+  --body: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --label: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-highlight: "Corben", Georgia, serif;
   --pad: clamp(1.25rem, 3.4vw, 4rem);
   --header-h: 5.25rem;
   --ease-out: cubic-bezier(.16, 1, .3, 1);
@@ -31,6 +32,7 @@ img, video { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { color: inherit; font: inherit; }
 h1, h2, h3 { font-family: var(--display); font-variation-settings: "SOFT" 0, "WONK" 0; text-wrap: balance; }
+em, strong { font-family: var(--font-highlight); }
 p { text-wrap: pretty; }
 :focus-visible { outline: 2px solid var(--sand); outline-offset: 4px; }
 .container { width: min(100% - (var(--pad) * 2), 1440px); margin-inline: auto; }
@@ -141,7 +143,7 @@ p { text-wrap: pretty; }
 .product-glow { position: absolute; top: 8%; right: 10%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(238,126,0,.55), rgba(238,126,0,0) 70%); filter: blur(10px); }
 .product-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; transform: scale(.85); will-change: transform; }
 .info-chip { position: absolute; display: flex; flex-direction: column; gap: .15rem; padding: .8rem 1rem; border-radius: .6rem; color: var(--cream); background: rgba(56,47,45,.92); box-shadow: 0 1rem 2rem rgba(56,47,45,.16); font: .72rem var(--label); letter-spacing: .12em; text-transform: uppercase; }
-.info-chip strong { font: 700 1.05rem var(--display); letter-spacing: 0; text-transform: none; }
+.info-chip strong { font: 700 1.05rem var(--font-highlight); letter-spacing: 0; text-transform: none; }
 .chip-top { top: 9%; left: 6%; }
 .chip-side { top: 46%; right: 6%; }
 .chip-bottom { bottom: 8%; left: 10%; }
@@ -214,7 +216,7 @@ html:not(.js) .process-figure { display: none; }
 .graycano-copy .lead { margin: 2rem 0 1.75rem; }
 .graycano-features { display: grid; gap: 0; margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
 .graycano-features li { display: grid; grid-template-columns: minmax(9rem, .8fr) 1.2fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
-.graycano-features strong { font: 700 1.1rem/1.3 var(--display); }
+.graycano-features strong { font: 700 1.1rem/1.3 var(--font-highlight); }
 .graycano-features span { color: var(--taupe); font-size: .95rem; line-height: 1.55; }
 /* Stacked buttons that both stretch to the width of the wider one */
 .graycano-actions { display: inline-grid; gap: .75rem; margin-top: 2.25rem; }
@@ -262,7 +264,7 @@ html:not(.js) .process-figure { display: none; }
 .stat-card { padding: 2rem 1.5rem 2rem 0; border-right: 1px solid var(--line); }
 .stat-card + .stat-card { padding-left: 1.5rem; }
 .stat-card:last-child { border-right: 0; }
-.stat-card strong { display: block; margin-bottom: 1rem; font: 700 clamp(2.8rem, 5vw, 5rem)/1 var(--display); letter-spacing: -.03em; }
+.stat-card strong { display: block; margin-bottom: 1rem; font: 700 clamp(2.8rem, 5vw, 5rem)/1 var(--font-highlight); letter-spacing: -.03em; }
 .stat-card > span { color: var(--taupe); font: .78rem/1.5 var(--label); letter-spacing: .12em; text-transform: uppercase; }
 
 /* Proof */
