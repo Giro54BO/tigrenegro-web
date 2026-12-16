@@ -29,12 +29,42 @@
   const panorama = timeline?.querySelector('[data-timeline-bg]');
   const figures = timeline ? [...timeline.querySelectorAll('.process-figure')] : [];
 
+  const decorateProcessArt = (figure, index) => {
+    const svg = figure.querySelector('svg');
+    if (!svg) return;
+
+    svg.classList.add('process-art', `process-art-${index + 1}`);
+
+    // Keep each drawing's original coordinate transform intact and animate a wrapper
+    // around it. This is especially important for the traced illustrations.
+    const artwork = svg.firstElementChild;
+    if (artwork?.tagName?.toLowerCase() === 'g') {
+      const wrapper = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      wrapper.classList.add('process-artwork');
+      svg.insertBefore(wrapper, artwork);
+      wrapper.appendChild(artwork);
+
+      // The first three paths in the filter drawing are its steam lines.
+      if (index === 8) {
+        const steamGroup = artwork.firstElementChild;
+        [...(steamGroup?.querySelectorAll(':scope > path') || [])]
+          .slice(0, 3)
+          .forEach((path, steamIndex) => {
+            path.classList.add('process-steam', `process-steam-${steamIndex + 1}`);
+          });
+      }
+    }
+  };
+
   const loadTimeline = () => {
     if (panorama) panorama.style.backgroundImage = `url("${panorama.dataset.src}")`;
     figures.forEach((figure) => {
       fetch(figure.dataset.src)
         .then((response) => (response.ok ? response.text() : Promise.reject(response.status)))
-        .then((markup) => { figure.innerHTML = markup; })
+        .then((markup) => {
+          figure.innerHTML = markup;
+          decorateProcessArt(figure, figures.indexOf(figure));
+        })
         // Without fetch (e.g. opened from disk) show the drawing as a still image
         .catch(() => { figure.innerHTML = `<img src="${figure.dataset.src}" alt="" />`; });
     });
@@ -73,31 +103,6 @@
   window.addEventListener('scroll', requestUpdate, { passive: true });
   window.addEventListener('resize', requestUpdate, { passive: true });
   update();
-
-  // Product gallery: thumbnails swap the stage image; the info chips only show on the bag
-  const stage = document.querySelector('[data-stage]');
-  const frame = document.querySelector('[data-stage-frame]');
-  const thumbs = [...document.querySelectorAll('.thumb')];
-  frame.classList.toggle('has-chips', Boolean(document.querySelector('.thumb.is-active[data-chips]')));
-  thumbs.forEach((thumb) => thumb.addEventListener('click', () => {
-    if (thumb.classList.contains('is-active')) return;
-    thumbs.forEach((t) => {
-      t.classList.toggle('is-active', t === thumb);
-      t.setAttribute('aria-pressed', String(t === thumb));
-    });
-    stage.classList.add('is-swapping');
-    frame.classList.toggle('has-chips', thumb.hasAttribute('data-chips'));
-    const next = new Image();
-    next.src = thumb.dataset.src;
-    const swap = () => {
-      stage.src = thumb.dataset.src;
-      stage.alt = thumb.dataset.alt;
-      stage.style.objectPosition = thumb.dataset.pos;
-      stage.classList.toggle('is-blend', thumb.hasAttribute('data-blend'));
-      requestAnimationFrame(() => stage.classList.remove('is-swapping'));
-    };
-    next.decode ? next.decode().then(swap, swap) : (next.onload = swap);
-  }));
 
   // Variety strip: one card open at a time
   const varieties = [...document.querySelectorAll('.variety[data-variety]')];
