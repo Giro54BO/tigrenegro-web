@@ -65,8 +65,11 @@
           figure.innerHTML = markup;
           decorateProcessArt(figure, figures.indexOf(figure));
         })
-        // Without fetch (e.g. opened from disk) show the drawing as a still image
-        .catch(() => { figure.innerHTML = `<img src="${figure.dataset.src}" alt="" />`; });
+        // Without fetch (e.g. opened from disk), use the SVG as a mask so it keeps currentColor.
+        .catch(() => {
+          figure.classList.add('is-svg-fallback');
+          figure.style.setProperty('--process-art-src', `url("${figure.dataset.src}")`);
+        });
     });
   };
 
