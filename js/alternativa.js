@@ -34,6 +34,7 @@
     if (!svg) return;
 
     svg.classList.add('process-art', `process-art-${index + 1}`);
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
 
     // Keep each drawing's original coordinate transform intact and animate a wrapper
     // around it. This is especially important for the traced illustrations.
