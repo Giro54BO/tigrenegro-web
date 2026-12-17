@@ -29,32 +29,11 @@
   const panorama = timeline?.querySelector('[data-timeline-bg]');
   const figures = timeline ? [...timeline.querySelectorAll('.process-figure')] : [];
 
-  const decorateProcessArt = (figure, index) => {
+  const configureProcessArt = (figure) => {
     const svg = figure.querySelector('svg');
     if (!svg) return;
 
-    svg.classList.add('process-art', `process-art-${index + 1}`);
     svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-
-    // Keep each drawing's original coordinate transform intact and animate a wrapper
-    // around it. This is especially important for the traced illustrations.
-    const artwork = svg.firstElementChild;
-    if (artwork?.tagName?.toLowerCase() === 'g') {
-      const wrapper = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      wrapper.classList.add('process-artwork');
-      svg.insertBefore(wrapper, artwork);
-      wrapper.appendChild(artwork);
-
-      // The first three paths in the filter drawing are its steam lines.
-      if (index === 8) {
-        const steamGroup = artwork.firstElementChild;
-        [...(steamGroup?.querySelectorAll(':scope > path') || [])]
-          .slice(0, 3)
-          .forEach((path, steamIndex) => {
-            path.classList.add('process-steam', `process-steam-${steamIndex + 1}`);
-          });
-      }
-    }
   };
 
   const loadTimeline = () => {
@@ -64,7 +43,7 @@
         .then((response) => (response.ok ? response.text() : Promise.reject(response.status)))
         .then((markup) => {
           figure.innerHTML = markup;
-          decorateProcessArt(figure, figures.indexOf(figure));
+          configureProcessArt(figure);
         })
         // Without fetch (e.g. opened from disk), use the SVG as a mask so it keeps currentColor.
         .catch(() => {
